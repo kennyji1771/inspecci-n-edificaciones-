@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planilla de Inspección Técnica - Campo</title>
+    <style>
+        /* Configuración exacta para hoja Carta (Letter) vertical */
+        @page {
+            size: Letter;
+            margin: 1.2cm 1.5cm;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 9.5pt;
+            line-height: 1.3;
+            margin: 0;
+            padding: 0;
+            background: #fff;
+            color: #000;
+        }
+
+        /* Encabezado institucional */
+        .header {
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 2px solid #000;
+            padding-bottom: 4px;
+            margin-bottom: 8px;
+        }
+        .header h1 {
+            font-size: 13pt;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+        .header .sub {
+            font-size: 9pt;
+            margin: 2px 0;
+            font-weight: normal;
+        }
+        .header .title-form {
+            font-size: 14pt;
+            margin: 4px 0 0 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Tabla principal */
+        table.form {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #000;
+        }
+
+        table.form td {
+            border: 1px solid #000;
+            padding: 4px 6px;
+            vertical-align: middle;
+        }
+
+        .label {
+            background-color: #e9ecef;
+            font-weight: bold;
+            white-space: nowrap;
+            width: 18%;
+            font-size: 9pt;
+        }
+
+        .value {
+            background-color: #ffffff;
+            width: 32%;
+            min-height: 1.4em;
+        }
+
+        .value-full {
+            width: 82%; /* Ocupa 3 columnas */
+        }
+
+        .value-wide {
+            width: 100%;
+        }
+
+        /* Línea para escribir a mano */
+        .line {
+            display: block;
+            border-bottom: 1px solid #000;
+            min-height: 1.2em;
+            width: 100%;
+        }
+
+        /* Espaciado para campos largos */
+        .obs-cell {
+            min-height: 70px;
+            height: 70px;
+            vertical-align: top;
+        }
+        .decision-cell {
+            min-height: 28px;
+            height: 28px;
+        }
+
+        /* Firma final */
+        .signature {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 10pt;
+        }
+        .signature hr {
+            width: 50%;
+            border: 0;
+            border-top: 1px solid #000;
+            margin: 16px auto 4px auto;
+        }
+
+        /* Ajuste para impresión */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+            .no-print {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== ENCABEZADO ==================== -->
+    <div class="header">
+        <h1>REPÚBLICA BOLIVARIANA DE VENEZUELA</h1>
+        <div class="sub">MINISTERIO DEL PODER POPULAR PARA RELACIONES INTERIORES, JUSTICIA Y PAZ</div>
+        <div class="sub">DIRECCIÓN GENERAL DE GESTIÓN DE RIESGO</div>
+        <div class="title-form">PLANILLA DE INSPECCIÓN TÉCNICA DE EDIFICACIONES</div>
+        <div class="sub" style="font-weight: bold; font-size: 8.5pt;">(Registro de Información Física en Campo)</div>
+    </div>
+
+    <!-- ==================== TABLA DE CAMPOS ==================== -->
+    <table class="form">
+
+        <!-- FILA 1: Fecha | Hora -->
+        <tr>
+            <td class="label">Fecha:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Hora:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 2: Estado | Municipio -->
+        <tr>
+            <td class="label">Estado:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Municipio:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 3: Parroquia | Comuna -->
+        <tr>
+            <td class="label">Parroquia:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Comuna:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 4: Enlace Nombre | Enlace Teléfono -->
+        <tr>
+            <td class="label">Enlace (Nombre):</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Enlace (Teléfono):</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 5: Sector | Cuadrante -->
+        <tr>
+            <td class="label">Sector:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Cuadrante:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 6: Latitud | Longitud | Altitud | Precisión (4 columnas) -->
+        <tr>
+            <td class="label">Latitud:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Longitud:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+        <tr>
+            <td class="label">Altitud:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Precisión:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 7: Institución (full width) -->
+        <tr>
+            <td class="label">Institución:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 8: Representante (full width) -->
+        <tr>
+            <td class="label">Representante:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 9: Tel Institución | Email Institución -->
+        <tr>
+            <td class="label">Tel. Institución:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Email Institución:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 10: Nombre Edificio (full width) -->
+        <tr>
+            <td class="label">Nombre Edificio:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 11: Año Construcción | Pisos | Sótanos | Escaleras -->
+        <tr>
+            <td class="label">Año Construcción:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Pisos:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+        <tr>
+            <td class="label">Sótanos:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Escaleras:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+        <tr>
+            <td class="label">Ascensores:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 12: Familias | Personas | Trabajadores -->
+        <tr>
+            <td class="label">Familias:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Personas:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+        <tr>
+            <td class="label">Trabajadores:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 13: Uso Edificación (full) -->
+        <tr>
+            <td class="label">Uso Edificación:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 14: Tipo Estructura (full) -->
+        <tr>
+            <td class="label">Tipo Estructura:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 15: Inspección Externa | Esquema Planta | Esquema Elevación -->
+        <tr>
+            <td class="label">Inspección Externa:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Esquema Planta:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+        <tr>
+            <td class="label">Esquema Elevación:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 16: Irregularidades (full) -->
+        <tr>
+            <td class="label">Irregularidades:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 17: Daños No Estructurales (full) -->
+        <tr>
+            <td class="label">Daños No Estructurales:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 18: Servicios (Eléctrico | Aguas | Gas) -->
+        <tr>
+            <td class="label">Servicio Eléctrico:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Servicio Aguas:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+        <tr>
+            <td class="label">Servicio Gas:</td>
+            <td class="value" colspan="3"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 19: Decisión Final (full, con más altura) -->
+        <tr>
+            <td class="label" style="vertical-align: middle;">Decisión Final:</td>
+            <td class="value decision-cell" colspan="3"><span class="line" style="border-bottom: none;">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 20: Observaciones (full, con mucha altura para escribir) -->
+        <tr>
+            <td class="label" style="vertical-align: top;">Observaciones:</td>
+            <td class="value obs-cell" colspan="3"><span class="line" style="border-bottom: none; min-height: 70px;">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 21: Responsable Nombre | Cédula -->
+        <tr>
+            <td class="label">Responsable Nombre:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Cédula:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+        <!-- FILA 22: Teléfono Responsable | Organismo -->
+        <tr>
+            <td class="label">Teléfono Resp.:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+            <td class="label">Organismo:</td>
+            <td class="value"><span class="line">&nbsp;</span></td>
+        </tr>
+
+    </table>
+
+    <!-- ==================== FIRMA ==================== -->
+    <div class="signature">
+        <hr>
+        <strong>Firma del Responsable Técnico</strong>
+        <br>
+        <span style="font-size: 8pt; color: #444;">(Sello y fecha de la inspección)</span>
+    </div>
+
+    <!-- Mensaje para impresión (no se imprime) -->
+    <div class="no-print" style="margin-top: 20px; padding: 10px; background: #f8f9fa; border: 1px solid #ccc; font-size: 10pt; text-align: center;">
+        ✅ Listo para imprimir. Ve a <strong>Archivo &gt; Imprimir</strong> (Ctrl+P) y selecciona <strong>"Carta" / "Letter"</strong> como tamaño de papel.
+        <br>La planilla está en <strong>formato vertical</strong> y cabe exactamente en una hoja.
+    </div>
+
+</body>
+</html>
